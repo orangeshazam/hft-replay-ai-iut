@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+/data/*
+!/data/demo/
+!/data/demo/**
+/artifacts/*
+!/artifacts/demo/
+!/artifacts/demo/**
+*.log
+.DS_Store

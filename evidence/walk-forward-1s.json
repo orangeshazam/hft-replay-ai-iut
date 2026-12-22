@@ -1,0 +1,626 @@
+{
+  "horizon_seconds": 1,
+  "threshold_bps": 0.1,
+  "date_split": [
+    "2025-06-01",
+    "2025-07-01",
+    "2025-08-01"
+  ],
+  "selected_model": "walk_forward_xgb",
+  "selected_variant": "multiclass",
+  "flat_multiplier": 0.72,
+  "validation_macro_f1": 0.5301756312825315,
+  "confidence_threshold": 0.8,
+  "test_blocks": [
+    {
+      "start_ns": 1754006400000000000,
+      "end_ns": 1754020800000000000,
+      "train_samples": 57592,
+      "test_samples": 5758
+    },
+    {
+      "start_ns": 1754020800000000000,
+      "end_ns": 1754035200000000000,
+      "train_samples": 43185,
+      "test_samples": 5760
+    },
+    {
+      "start_ns": 1754035200000000000,
+      "end_ns": 1754049600000000000,
+      "train_samples": 71985,
+      "test_samples": 5760
+    },
+    {
+      "start_ns": 1754049600000000000,
+      "end_ns": 1754064000000000000,
+      "train_samples": 71996,
+      "test_samples": 5760
+    },
+    {
+      "start_ns": 1754064000000000000,
+      "end_ns": 1754078400000000000,
+      "train_samples": 71996,
+      "test_samples": 5760
+    },
+    {
+      "start_ns": 1754078400000000000,
+      "end_ns": 1754092800000000000,
+      "train_samples": 71996,
+      "test_samples": 5760
+    }
+  ],
+  "metadata": {
+    "data_source": "Tardis.dev \u00b7 Coinbase Exchange",
+    "market": "BTC-USD",
+    "sample_days": [
+      "2025-06-01",
+      "2025-07-01",
+      "2025-08-01"
+    ],
+    "split_counts": {
+      "train": 115184,
+      "validation": 34555,
+      "test": 34558
+    },
+    "evaluation_decision_cadence_seconds": 2.5,
+    "feature_names": [
+      "spread_bps",
+      "ask_depth_0",
+      "bid_depth_0",
+      "ask_distance_0",
+      "bid_distance_0",
+      "ask_depth_1",
+      "bid_depth_1",
+      "ask_distance_1",
+      "bid_distance_1",
+      "ask_depth_2",
+      "bid_depth_2",
+      "ask_distance_2",
+      "bid_distance_2",
+      "ask_depth_4",
+      "bid_depth_4",
+      "ask_distance_4",
+      "bid_distance_4",
+      "ask_depth_9",
+      "bid_depth_9",
+      "ask_distance_9",
+      "bid_distance_9",
+      "imbalance_1",
+      "depth_1",
+      "imbalance_2",
+      "depth_2",
+      "imbalance_5",
+      "depth_5",
+      "imbalance_10",
+      "depth_10",
+      "band_depth_0.05",
+      "band_imbalance_0.05",
+      "band_depth_0.1",
+      "band_imbalance_0.1",
+      "band_depth_0.25",
+      "band_imbalance_0.25",
+      "band_depth_0.5",
+      "band_imbalance_0.5",
+      "band_depth_1.0",
+      "band_imbalance_1.0",
+      "microprice_offset",
+      "next_quote_gap_skew",
+      "bid_age_s",
+      "ask_age_s",
+      "return_250",
+      "volatility_250",
+      "ofi_250",
+      "quote_moves_250",
+      "spread_change_250",
+      "imbalance_change_250",
+      "trade_imbalance_250",
+      "trade_volume_250",
+      "trade_count_250",
+      "trade_vwap_distance_250",
+      "return_500",
+      "volatility_500",
+      "ofi_500",
+      "quote_moves_500",
+      "spread_change_500",
+      "imbalance_change_500",
+      "trade_imbalance_500",
+      "trade_volume_500",
+      "trade_count_500",
+      "trade_vwap_distance_500",
+      "return_1000",
+      "volatility_1000",
+      "ofi_1000",
+      "quote_moves_1000",
+      "spread_change_1000",
+      "imbalance_change_1000",
+      "trade_imbalance_1000",
+      "trade_volume_1000",
+      "trade_count_1000",
+      "trade_vwap_distance_1000",
+      "return_2000",
+      "volatility_2000",
+      "ofi_2000",
+      "quote_moves_2000",
+      "spread_change_2000",
+      "imbalance_change_2000",
+      "trade_imbalance_2000",
+      "trade_volume_2000",
+      "trade_count_2000",
+      "trade_vwap_distance_2000",
+      "return_3000",
+      "volatility_3000",
+      "ofi_3000",
+      "quote_moves_3000",
+      "spread_change_3000",
+      "imbalance_change_3000",
+      "trade_imbalance_3000",
+      "trade_volume_3000",
+      "trade_count_3000",
+      "trade_vwap_distance_3000",
+      "return_5000",
+      "volatility_5000",
+      "ofi_5000",
+      "quote_moves_5000",
+      "spread_change_5000",
+      "imbalance_change_5000",
+      "trade_imbalance_5000",
+      "trade_volume_5000",
+      "trade_count_5000",
+      "trade_vwap_distance_5000",
+      "return_10000",
+      "volatility_10000",
+      "ofi_10000",
+      "quote_moves_10000",
+      "spread_change_10000",
+      "imbalance_change_10000",
+      "trade_imbalance_10000",
+      "trade_volume_10000",
+      "trade_count_10000",
+      "trade_vwap_distance_10000",
+      "return_30000",
+      "volatility_30000",
+      "ofi_30000",
+      "quote_moves_30000",
+      "spread_change_30000",
+      "imbalance_change_30000",
+      "trade_imbalance_30000",
+      "trade_volume_30000",
+      "trade_count_30000",
+      "trade_vwap_distance_30000",
+      "return_60000",
+      "volatility_60000",
+      "ofi_60000",
+      "quote_moves_60000",
+      "spread_change_60000",
+      "imbalance_change_60000",
+      "trade_imbalance_60000",
+      "trade_volume_60000",
+      "trade_count_60000",
+      "trade_vwap_distance_60000"
+    ]
+  },
+  "test": {
+    "walk_forward_xgb": {
+      "accuracy": 0.5239597198911974,
+      "macro_f1": 0.5155118172174381,
+      "classes": {
+        "down": {
+          "precision": 0.4145871639961474,
+          "recall": 0.5165266717573906,
+          "f1": 0.45997668544783366,
+          "support": 9167
+        },
+        "flat": {
+          "precision": 0.721086067357062,
+          "recall": 0.5128109914593391,
+          "f1": 0.5993706824839958,
+          "support": 16158
+        },
+        "up": {
+          "precision": 0.4367164691739653,
+          "recall": 0.5508502111989603,
+          "f1": 0.4871880837204847,
+          "support": 9233
+        }
+      },
+      "confusion_matrix": [
+        [
+          4735,
+          1629,
+          2803
+        ],
+        [
+          4115,
+          8286,
+          3757
+        ],
+        [
+          2571,
+          1576,
+          5086
+        ]
+      ]
+    },
+    "persistence": {
+      "accuracy": 0.4870073499623821,
+      "macro_f1": 0.45195883248403296,
+      "classes": {
+        "down": {
+          "precision": 0.3516897506925208,
+          "recall": 0.3462419548380059,
+          "f1": 0.34894459102902375,
+          "support": 9167
+        },
+        "flat": {
+          "precision": 0.6264798859480568,
+          "recall": 0.6255105829929447,
+          "f1": 0.6259948592487071,
+          "support": 16158
+        },
+        "up": {
+          "precision": 0.37755319148936173,
+          "recall": 0.3843821076573162,
+          "f1": 0.3809370471743681,
+          "support": 9233
+        }
+      },
+      "confusion_matrix": [
+        [
+          3174,
+          3072,
+          2921
+        ],
+        [
+          3121,
+          10107,
+          2930
+        ],
+        [
+          2730,
+          2954,
+          3549
+        ]
+      ]
+    },
+    "previous_logistic": {
+      "accuracy": 0.5042826552462527,
+      "classes": {
+        "down": {
+          "f1": 0.4114069199321967,
+          "precision": 0.3788449178220549,
+          "recall": 0.45009272390094907,
+          "support": 9167
+        },
+        "flat": {
+          "f1": 0.6325551440991789,
+          "precision": 0.65932738135195,
+          "recall": 0.6078722614184924,
+          "support": 16158
+        },
+        "up": {
+          "f1": 0.3864911403654946,
+          "precision": 0.3966932725199544,
+          "recall": 0.37680060652009095,
+          "support": 9233
+        }
+      },
+      "confusion_matrix": [
+        [
+          4126,
+          2541,
+          2500
+        ],
+        [
+          3545,
+          9822,
+          2791
+        ],
+        [
+          3220,
+          2534,
+          3479
+        ]
+      ],
+      "macro_f1": 0.47681773479895667,
+      "macro_f1_delta_vs_persistence": 0.024858902314923714
+    }
+  },
+  "paper_trading_scenarios": {
+    "baseline_costs": {
+      "costs": {
+        "fee_rate": 0.001,
+        "slippage_bps": 1.0,
+        "delay_ms": 250,
+        "starting_cash": 10000.0,
+        "order_notional": 1000.0,
+        "close_at_utc_day_end": true
+      },
+      "net_pnl": -105.84116630636345,
+      "trade_count": 127
+    },
+    "persistence_baseline_costs": {
+      "costs": {
+        "fee_rate": 0.001,
+        "slippage_bps": 1.0,
+        "delay_ms": 250,
+        "starting_cash": 10000.0,
+        "order_notional": 1000.0,
+        "close_at_utc_day_end": true
+      },
+      "net_pnl": -9442.499521283045,
+      "trade_count": 6998
+    }
+  },
+  "selective_test": [
+    {
+      "test_coverage": 0.2804271080502344,
+      "test_rows": 9691,
+      "metrics": {
+        "accuracy": 0.5677432669487154,
+        "macro_f1": 0.5616454828824216,
+        "classes": {
+          "down": {
+            "precision": 0.49897172236503856,
+            "recall": 0.6629098360655737,
+            "f1": 0.5693751833382223,
+            "support": 2928
+          },
+          "flat": {
+            "precision": 0.8646173969914978,
+            "recall": 0.3527214514407684,
+            "f1": 0.5010422588592004,
+            "support": 3748
+          },
+          "up": {
+            "precision": 0.5241104868913857,
+            "recall": 0.742620232172471,
+            "f1": 0.6145190064498421,
+            "support": 3015
+          }
+        },
+        "confusion_matrix": [
+          [
+            1941,
+            103,
+            884
+          ],
+          [
+            1277,
+            1322,
+            1149
+          ],
+          [
+            672,
+            104,
+            2239
+          ]
+        ]
+      }
+    },
+    {
+      "test_coverage": 0.10972857225533884,
+      "test_rows": 3792,
+      "metrics": {
+        "accuracy": 0.6054852320675106,
+        "macro_f1": 0.5841756704064873,
+        "classes": {
+          "down": {
+            "precision": 0.5478424015009381,
+            "recall": 0.7373737373737373,
+            "f1": 0.628632938643703,
+            "support": 1188
+          },
+          "flat": {
+            "precision": 0.908256880733945,
+            "recall": 0.29574309185959674,
+            "f1": 0.4461971830985916,
+            "support": 1339
+          },
+          "up": {
+            "precision": 0.5828116107000569,
+            "recall": 0.8094861660079051,
+            "f1": 0.6776968894771674,
+            "support": 1265
+          }
+        },
+        "confusion_matrix": [
+          [
+            876,
+            21,
+            291
+          ],
+          [
+            501,
+            396,
+            442
+          ],
+          [
+            222,
+            19,
+            1024
+          ]
+        ]
+      }
+    },
+    {
+      "test_coverage": 0.03732854910585103,
+      "test_rows": 1290,
+      "metrics": {
+        "accuracy": 0.6496124031007752,
+        "macro_f1": 0.6045568232360888,
+        "classes": {
+          "down": {
+            "precision": 0.5821167883211679,
+            "recall": 0.8158567774936062,
+            "f1": 0.6794462193823216,
+            "support": 391
+          },
+          "flat": {
+            "precision": 0.9351851851851852,
+            "recall": 0.24514563106796117,
+            "f1": 0.38846153846153847,
+            "support": 412
+          },
+          "up": {
+            "precision": 0.6593059936908517,
+            "recall": 0.8583162217659137,
+            "f1": 0.7457627118644067,
+            "support": 487
+          }
+        },
+        "confusion_matrix": [
+          [
+            319,
+            3,
+            69
+          ],
+          [
+            164,
+            101,
+            147
+          ],
+          [
+            65,
+            4,
+            418
+          ]
+        ]
+      }
+    },
+    {
+      "test_coverage": 0.015770588575727763,
+      "test_rows": 545,
+      "metrics": {
+        "accuracy": 0.6697247706422018,
+        "macro_f1": 0.6154090265963236,
+        "classes": {
+          "down": {
+            "precision": 0.5974025974025974,
+            "recall": 0.8625,
+            "f1": 0.7058823529411765,
+            "support": 160
+          },
+          "flat": {
+            "precision": 0.975,
+            "recall": 0.22941176470588234,
+            "f1": 0.37142857142857144,
+            "support": 170
+          },
+          "up": {
+            "precision": 0.6861313868613139,
+            "recall": 0.8744186046511628,
+            "f1": 0.7689161554192229,
+            "support": 215
+          }
+        },
+        "confusion_matrix": [
+          [
+            138,
+            0,
+            22
+          ],
+          [
+            67,
+            39,
+            64
+          ],
+          [
+            26,
+            1,
+            188
+          ]
+        ]
+      }
+    },
+    {
+      "test_coverage": 0.005295445338271891,
+      "test_rows": 183,
+      "metrics": {
+        "accuracy": 0.6775956284153005,
+        "macro_f1": 0.6174020174020174,
+        "classes": {
+          "down": {
+            "precision": 0.5774647887323944,
+            "recall": 0.8913043478260869,
+            "f1": 0.7008547008547008,
+            "support": 46
+          },
+          "flat": {
+            "precision": 1.0,
+            "recall": 0.21311475409836064,
+            "f1": 0.3513513513513513,
+            "support": 61
+          },
+          "up": {
+            "precision": 0.7070707070707071,
+            "recall": 0.9210526315789473,
+            "f1": 0.7999999999999999,
+            "support": 76
+          }
+        },
+        "confusion_matrix": [
+          [
+            41,
+            0,
+            5
+          ],
+          [
+            24,
+            13,
+            24
+          ],
+          [
+            6,
+            0,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "test_coverage": 0.0024885699403900687,
+      "test_rows": 86,
+      "metrics": {
+        "accuracy": 0.6627906976744186,
+        "macro_f1": 0.5282665363310525,
+        "classes": {
+          "down": {
+            "precision": 0.6451612903225806,
+            "recall": 0.8333333333333334,
+            "f1": 0.7272727272727272,
+            "support": 24
+          },
+          "flat": {
+            "precision": 1.0,
+            "recall": 0.043478260869565216,
+            "f1": 0.08333333333333333,
+            "support": 23
+          },
+          "up": {
+            "precision": 0.6666666666666666,
+            "recall": 0.9230769230769231,
+            "f1": 0.7741935483870968,
+            "support": 39
+          }
+        },
+        "confusion_matrix": [
+          [
+            20,
+            0,
+            4
+          ],
+          [
+            8,
+            1,
+            14
+          ],
+          [
+            3,
+            0,
+            36
+          ]
+        ]
+      }
+    }
+  ]
+}

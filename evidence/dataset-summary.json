@@ -1,0 +1,20 @@
+{
+  "source": "Tardis.dev \u00b7 Coinbase Exchange",
+  "synthetic": false,
+  "market": "BTC-USD",
+  "display_market": "BTC-USD \u00b7 Coinbase spot",
+  "product": "BTC-USD",
+  "exchange": "Coinbase Exchange",
+  "snapshot_interval_ms": 250,
+  "max_book_age_ms": 2000,
+  "book_depth": 10,
+  "sample_days": [
+    "2025-06-01",
+    "2025-07-01",
+    "2025-08-01"
+  ],
+  "snapshot_rows": 1036791,
+  "trade_rows": 1234215,
+  "segments": 5,
+  "coverage_note": "Three complete UTC days sampled on the 1st of June, July, and August 2025. There are month-long gaps between sessions; this is sparse chronological coverage, not continuous data."
+}

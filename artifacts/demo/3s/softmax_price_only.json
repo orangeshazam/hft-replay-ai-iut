@@ -1,0 +1,69 @@
+{
+  "class_names": [
+    "down",
+    "flat",
+    "up"
+  ],
+  "feature_count": 6,
+  "feature_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "feature_names": [
+    "return_1s_bps",
+    "return_3s_bps",
+    "return_5s_bps",
+    "volatility_1s_bps",
+    "volatility_3s_bps",
+    "volatility_5s_bps"
+  ],
+  "horizon_seconds": 3,
+  "interval_ms": 250,
+  "label_support": {
+    "1": 532
+  },
+  "mean": [
+    0.0005007712170481682,
+    0.0016206915024667978,
+    0.00274762324988842,
+    0.006967315450310707,
+    0.007272031623870134,
+    0.0073253922164440155
+  ],
+  "model": "softmax_price_only",
+  "sample_stride_snapshots": 4,
+  "scale": [
+    0.015789160504937172,
+    0.028667062520980835,
+    0.038137029856443405,
+    0.0025910723488777876,
+    0.0015331245958805084,
+    0.0012294750194996595
+  ],
+  "seed": 7,
+  "sequence_steps": 21,
+  "split_bounds_ns": {
+    "test": [
+      1798762320000000000,
+      1798762499750000001
+    ],
+    "train": [
+      1798761600000000000,
+      1798762140000000000
+    ],
+    "validation": [
+      1798762140000000000,
+      1798762320000000000
+    ]
+  },
+  "split_counts": {
+    "test": 172,
+    "train": 532,
+    "validation": 172
+  },
+  "threshold_bps": 0.1
+}

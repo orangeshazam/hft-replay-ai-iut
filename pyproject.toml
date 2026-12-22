@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hft-replay"
+version = "0.1.0"
+description = "Limit order book forecasting and local historical replay"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+capture = ["pyarrow>=15,<24", "websockets>=14,<17", "zstandard>=0.22,<1"]
+models = ["torch>=2.2"]
+boost = ["xgboost>=2.1,<4"]
+app = ["streamlit>=1.40", "plotly>=5.18", "pandas>=2.0"]
+
+[project.scripts]
+hft = "hft.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hft"]

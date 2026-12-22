@@ -1,0 +1,9 @@
+{
+  "source": "synthetic generator",
+  "synthetic": true,
+  "seed": 17,
+  "duration_minutes": 15,
+  "snapshot_interval_ms": 250,
+  "snapshot_rows": 3600,
+  "trade_rows": 1800
+}

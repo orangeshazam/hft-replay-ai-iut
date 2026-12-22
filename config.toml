@@ -1,0 +1,14 @@
+[market]
+product = "BTC-USD"
+endpoint = "wss://ws-feed.exchange.coinbase.com"
+snapshot_interval_ms = 250
+depth = 10
+heartbeat_timeout_seconds = 5
+partition_minutes = 5
+
+[experiment]
+horizons_seconds = [1, 3, 5]
+primary_horizon_seconds = 3
+flat_threshold_bps = 0.1
+train_fraction = 0.60
+validation_fraction = 0.20
