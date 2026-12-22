@@ -78,7 +78,7 @@ def table(page, headers, rows, positions):
     page.y = y - .018
 
 
-def build(output, repo, team):
+def build(output, repo, team, team_number):
     evidence = json.loads((ROOT / "evidence/walk-forward-1s.json").read_text())
     fixed = json.loads((ROOT / "evidence/fixed-model-summary.json").read_text())
     selected = evidence["test"]["walk_forward_xgb"]
@@ -87,6 +87,7 @@ def build(output, repo, team):
     output.parent.mkdir(parents=True, exist_ok=True)
     with PdfPages(output, metadata={"Title": "HFT Replay - Project Report", "Author": "IUT AI Team"}) as pdf:
         p = Page(1, "Executive overview", "Short-Term Price Direction", "Prediction from limit order books and recent trades")
+        p.para(f"Team {team_number}  |  Artificial Intelligence [202602-SOC4040]", size=11, color=TEAL)
         p.item("The problem", "A crypto order book changes rapidly. A researcher needs a consistent way to test whether visible liquidity and recent trades contain information about the next 1–5 seconds of mid-price movement.")
         p.item("Our solution", "HFT Replay turns recorded BTC-USD quotes and trades into Down, Flat or Up forecasts. A local dashboard displays the forecast, the observed outcome and simulated execution results.")
         p.item("Main finding", f"The 1-second walk-forward model reached {selected['macro_f1']:.4f} macro F1 on 34,558 August decisions. The last-move baseline reached {baseline['macro_f1']:.4f}. The target of 0.70 was not reached.")
@@ -169,7 +170,8 @@ def build(output, repo, team):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True)
+    parser.add_argument("--team-number", required=True, help="Course team number")
     parser.add_argument("--team", type=Path, required=True, help="Private JSON list of [name, student ID, workstream] rows")
     parser.add_argument("--output", type=Path, default=Path("HFT_Project_Report.pdf"))
     args = parser.parse_args()
-    build(args.output, args.repo, json.loads(args.team.read_text()))
+    build(args.output, args.repo, json.loads(args.team.read_text()), args.team_number)

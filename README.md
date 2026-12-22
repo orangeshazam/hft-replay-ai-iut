@@ -60,7 +60,7 @@ Provide a private JSON file containing rows of name, student ID and workstream. 
 
 ```sh
 python -m pip install -e '.[report]'
-python scripts/build_project_report.py --repo https://github.com/orangeshazam/hft-replay-ai-iut --team /path/to/private-team.json --output /path/to/HFT_Project_Report.pdf
+python scripts/build_project_report.py --repo https://github.com/orangeshazam/hft-replay-ai-iut --team-number YOUR_TEAM_NUMBER --team /path/to/private-team.json --output /path/to/HFT_Project_Report.pdf
 ```
 
 ## Tests
