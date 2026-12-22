@@ -20,17 +20,22 @@ Open the local address printed by Streamlit. Use Market replay to inspect foreca
 
 The reported experiment uses three separate Coinbase BTC-USD UTC days: 1 June, 1 July and 1 August 2025. The original archive contains 1,036,791 snapshots and 1,234,215 trades. These are isolated days, not continuous three-month coverage. Raw provider data is excluded from this repository; obtain it under the provider's terms.
 
-The importer supports resumable first-of-month acquisition. Check provider availability and permissions before downloading. To reproduce the three-day experiment, obtain the book_snapshot_25 and trades CSV files from Tardis for the three dates and import each UTC day using `scripts/import_tardis.py`. The project also provides `scripts/merge_tardis_archives.py` to combine daily partitions. See each script's `--help` for paths and options. The monthly importer is an alternative for a larger, different sample.
+The importer supports resumable first-of-month acquisition. Check provider availability and permissions before downloading. Raw provider data is excluded from this repository. Obtain the `book_snapshot_25.csv.gz` and `trades.csv.gz` files for each of the three UTC dates under the provider's terms. Put each pair in `data/raw/YYYY-MM-DD/`.
+
+Import each full day and partition it for the experiment. This can require substantial memory and disk space.
 
 ```sh
-python scripts/probe_tardis_monthly.py --help
-python scripts/download_tardis_monthly.py --help
-python scripts/train_coinbase_models.py --help
-python scripts/train_fast_coinbase.py --help
-python scripts/evaluate_walk_forward.py --help
+for day in 2025-06-01 2025-07-01 2025-08-01; do
+  python scripts/import_tardis.py --source "data/raw/$day" --output "data/daily/$day" --start "${day}T00:00:00Z" --minutes 1440
+done
+python scripts/partition_coinbase_days.py --output data/coinbase-three-months data/daily/2025-06-01 data/daily/2025-07-01 data/daily/2025-08-01
+python scripts/train_coinbase_models.py
+python scripts/train_fast_coinbase.py
+python scripts/evaluate_walk_forward.py
+HFT_DATA_DIR=data/coinbase-three-months HFT_ARTIFACTS_DIR=artifacts/coinbase-three-months streamlit run app.py
 ```
 
-After preparing `data/coinbase-three-months`, run the training scripts in that order, then set `HFT_DATA_DIR` and `HFT_ARTIFACTS_DIR` to the generated data and matching checkpoint directory. The walk-forward script requires the fixed-model results for its previous-logistic comparison. XGBoost is required for the walk-forward model. Training can be memory intensive.
+The final command uses the saved adaptive checkpoint when available. The fast-tree script is a separate fixed-model experiment. The monthly downloader is an alternative for a different sample and interval. Use each script's `--help` for options.
 
 ## Results and interpretation
 
@@ -38,7 +43,7 @@ The 1-second walk-forward model scored **0.5155 macro F1** on all 34,558 August 
 
 The paper simulation lost **$105.84** for the selected policy with 127 trades under the documented assumptions. It is a simplified long-only replay and does not establish profitability. Selective scores in the evidence apply only to accepted forecasts and must be read with coverage.
 
-See `evidence/` for aggregate experiment outputs and the data summary. No raw exchange data or order-level execution ledger is redistributed. The PDF project report describes the methodology, findings and limitations.
+See `evidence/` for aggregate experiment outputs and the data summary. No raw exchange data or order-level execution ledger is redistributed. The project report describes the methodology, findings and limitations and is distributed separately for course submission. The report and source package were prepared with AI assistance. Individual workstream assignments do not establish individual Git history.
 
 ## Code map
 
@@ -48,6 +53,15 @@ See `evidence/` for aggregate experiment outputs and the data summary. No raw ex
 - `scripts/train_fast_coinbase.py` and `scripts/evaluate_walk_forward.py` implement boosted-tree experiments.
 - `hft/simulation.py` applies delayed fills, fees and slippage.
 - `app.py` and `hft/visualization.py` provide the local replay interface.
+
+## Rebuild the report
+
+Provide a private JSON file containing rows of name, student ID and workstream. Keep it outside the public repository.
+
+```sh
+python -m pip install -e '.[report]'
+python scripts/build_project_report.py --repo https://github.com/orangeshazam/hft-replay-ai-iut --team /path/to/private-team.json --output /path/to/HFT_Project_Report.pdf
+```
 
 ## Tests
 

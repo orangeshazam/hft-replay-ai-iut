@@ -217,6 +217,8 @@ def train_experiment(
     if sample_stride < 1:
         raise ValueError("sample stride must be positive")
     manifest_path = data_directory / "source-manifest.json"
+    if not manifest_path.is_file():
+        manifest_path = data_directory / "demo-manifest.json"
     source_manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
     interval_ms = int(source_manifest.get("snapshot_interval_ms", 250))
     if interval_ms <= 0 or 1000 % interval_ms:
@@ -249,6 +251,16 @@ def train_experiment(
         if not train_feature_rows:
             raise ValueError("training split is too short for the five-second feature lookback")
         mean, scale = fit_standardizer(np.asarray(train_feature_rows))
+        from .visualization import training_class_moves
+        try:
+            projection_medians = training_class_moves(feature_rows, {
+                "horizon_seconds": horizon_seconds, "interval_ms": interval_ms,
+                "threshold_bps": threshold_bps,
+                "split_bounds_ns": {"train": [bounds.train_start_ns, bounds.train_end_ns]},
+            })
+        except ValueError:
+            # A short recording may lack a class. The replay reports this explicitly.
+            projection_medians = None
         del trades, feature_rows, label_rows, train_feature_rows
     if any(not len(split.times) for split in splits.values()):
         raise ValueError("dataset is too short to create nonempty train, validation, and test sequences")

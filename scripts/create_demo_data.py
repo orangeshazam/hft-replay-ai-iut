@@ -29,8 +29,8 @@ def create_demo(output: Path, minutes: int = 15, seed: int = 17) -> None:
 
     for index in range(count):
         seconds = index / 4
-        drift = 0.006 * math.sin(seconds / 19) + 0.002 * math.sin(seconds / 3.7)
-        mid += drift + rng.gauss(0, 0.045)
+        drift = 0.075 * math.sin(seconds / 19) + 0.025 * math.sin(seconds / 3.7)
+        mid += drift + rng.gauss(0, 0.65)
         center = round(mid, 2)
         timestamp = base_ns + index * interval_ns
         bids = [

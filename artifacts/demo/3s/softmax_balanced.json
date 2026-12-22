@@ -1,0 +1,111 @@
+{
+  "class_names": [
+    "down",
+    "flat",
+    "up"
+  ],
+  "coverage_note": "",
+  "data_source": "synthetic generator",
+  "dataset_id": null,
+  "feature_count": 16,
+  "feature_names": [
+    "return_1s_bps",
+    "return_3s_bps",
+    "return_5s_bps",
+    "volatility_1s_bps",
+    "volatility_3s_bps",
+    "volatility_5s_bps",
+    "spread_bps",
+    "imbalance_top1",
+    "imbalance_top10",
+    "depth_ratio_top10",
+    "trade_imbalance_1s",
+    "trade_imbalance_3s",
+    "trade_imbalance_5s",
+    "trade_count_1s",
+    "trade_count_3s",
+    "trade_count_5s"
+  ],
+  "horizon_seconds": 3,
+  "interval_ms": 250,
+  "inventory_complete": null,
+  "label_support": {
+    "0": 206,
+    "1": 91,
+    "2": 235
+  },
+  "market": "unknown",
+  "mean": [
+    0.006688673980534077,
+    0.021746274083852768,
+    0.03692731261253357,
+    0.09994199126958847,
+    0.10431624203920364,
+    0.10508401691913605,
+    0.16665130853652954,
+    0.004296529572457075,
+    0.0008198769646696746,
+    1.0083638429641724,
+    0.00033830374013632536,
+    0.0010734392562881112,
+    0.0018401261186227202,
+    2.0,
+    6.0,
+    10.0
+  ],
+  "model": "softmax",
+  "sample_days": [],
+  "sample_stride_snapshots": 4,
+  "scale": [
+    0.226584330201149,
+    0.40931326150894165,
+    0.5411337018013,
+    0.03719139099121094,
+    0.02202201820909977,
+    0.017688628286123276,
+    2.167592174373567e-05,
+    0.18548652529716492,
+    0.05758712813258171,
+    0.1170414462685585,
+    0.007773929741233587,
+    0.013170030899345875,
+    0.016995295882225037,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seed": 7,
+  "sequence_steps": 21,
+  "split_bounds_ns": {
+    "test": [
+      1798762320000000000,
+      1798762499750000001
+    ],
+    "train": [
+      1798761600000000000,
+      1798762140000000000
+    ],
+    "validation": [
+      1798762140000000000,
+      1798762320000000000
+    ]
+  },
+  "split_counts": {
+    "test": 172,
+    "train": 532,
+    "validation": 172
+  },
+  "split_days": {},
+  "threshold_bps": 0.1,
+  "training_class_moves_bps": [
+    -0.3316229201079645,
+    0.005832632234627744,
+    0.3516714435733523
+  ],
+  "training_class_weights": [
+    0.8718804499139342,
+    1.3118067270119558,
+    0.8163128230741105
+  ],
+  "training_decision_cadence_seconds": 1.0
+}
